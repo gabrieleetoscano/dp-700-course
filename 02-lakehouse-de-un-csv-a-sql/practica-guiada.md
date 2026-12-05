@@ -76,7 +76,7 @@ FROM [accidentes_trafico_policia_2025];
 
 Si la tabla está dentro de un esquema, escríbela como aparece en el explorador del endpoint.
 
-**Hecho cuando** tienes los dos números. En el vídeo salen 51.067 filas y 21.068 expedientes distintos; si el Ayuntamiento ha actualizado el archivo de 2025 después, tus cifras pueden ser algo mayores.
+**Hecho cuando** tienes los dos números. En el vídeo salen 51.067 filas y 21.688 expedientes distintos; si el Ayuntamiento ha actualizado el archivo de 2025 después, tus cifras pueden ser algo mayores.
 
 *Si la tabla todavía no aparece en el endpoint:* Microsoft dice que los cambios se detectan solos y que hay formas de refrescar los metadatos a mano. Espera un poco o refresca. \[Fuente: SQL analytics endpoint\]
 
