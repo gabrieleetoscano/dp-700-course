@@ -73,20 +73,20 @@ print(df_limpio.columns)
 
 **Hecho cuando** todas las columnas están en minúsculas, sin acentos y sin espacios, y has apuntado cómo se llama ahora la columna de la fecha.
 
-## 6 · Añade una columna de fecha limpia (celda 4)
+## 6 · Convierte la columna de fecha (celda 4)
 
 ```python
 from pyspark.sql import functions as F
 
 COL_FECHA = "fecha"   # el nombre de tu columna de fecha después de limpiar
 
-df_limpio = df_limpio.withColumn("fecha_limpia", F.to_date(F.col(COL_FECHA), "d/M/yyyy"))
-df_limpio.select(COL_FECHA, "fecha_limpia").show(5)
+df_limpio = df_limpio.withColumn(COL_FECHA, F.to_date(F.col(COL_FECHA), "dd/MM/yyyy"))
+df_limpio.select(COL_FECHA).show(5)
 ```
 
-El patrón `d/M/yyyy` es día, mes y año, y acepta el día y el mes con una o dos cifras. Si `fecha_limpia` sale vacía (`null`), mira en la celda 1 cómo viene la fecha en tu archivo y ajusta el patrón.
+La columna `fecha` deja de ser un texto y pasa a ser una fecha, con el mismo nombre. El patrón `dd/MM/yyyy` es día, mes y año: es como viene la fecha en el archivo de Madrid. Si `fecha` sale vacía (`null`) o la celda da error, mira en la celda 1 cómo viene en tu archivo, ajusta el patrón y ejecuta otra vez las celdas 3 y 4.
 
-**Hecho cuando** `fecha_limpia` se ve como fecha y no como `null`.
+**Hecho cuando** `fecha` se ve como `2025-01-01` y no como `null`.
 
 ## 7 · Guárdalo como tabla Delta (celda 5)
 
